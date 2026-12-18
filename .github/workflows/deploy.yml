@@ -36,6 +36,11 @@ jobs:
         env:
           ELEVENTY_PATH_PREFIX: /daid-anci/
 
+      - name: Verify path prefix
+        run: npm run verify:prefix
+        env:
+          ELEVENTY_PATH_PREFIX: /daid-anci/
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

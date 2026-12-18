@@ -3,7 +3,7 @@
   lang="fr"
   display="full"
   contextual-heading="{{ site.titleFr }}"
-  contextual-links='{"Accueil":"/fr/","A propos":"/fr/a-propos/"}'
+  contextual-links='{"Accueil":"{{ '/fr/' | url }}","A propos":"{{ '/fr/a-propos-d-anci/' | url }}"}'
 >
 </gcds-footer>
 {% else %}
@@ -11,7 +11,7 @@
   lang="en"
   display="full"
   contextual-heading="{{ site.title }}"
-  contextual-links='{"Home":"/en/","About":"/en/about/"}'
+  contextual-links='{"Home":"{{ '/en/' | url }}","About":"{{ '/en/about-daid/' | url }}"}'
 >
 </gcds-footer>
 {% endif %}
