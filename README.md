@@ -44,7 +44,7 @@ Requirements:
 Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Start local development server:
@@ -53,11 +53,22 @@ Start local development server:
 npm run dev
 ```
 
-Create a production build:
+Create the GitHub Pages build:
 
 ```bash
-npm run build
+ELEVENTY_PATH_PREFIX=/daid-anci/ npm run build
 ```
+
+Create the production static build for RMT/Azure:
+
+```bash
+ELEVENTY_PATH_PREFIX=/daid/ npm run build
+ELEVENTY_PATH_PREFIX=/daid/ npm run verify:prefix
+```
+
+Both builds write a static site to `dist/`. The `/daid/` build is uploaded as
+the `daid-site` GitHub Actions artifact for packaging into the RMT container;
+this repository does not deploy to Azure or contain Azure credentials.
 
 ---
 
@@ -237,7 +248,7 @@ Prérequis :
 Installer les dépendances :
 
 ```bash
-npm install
+npm ci
 ```
 
 Démarrer le serveur de développement local :
@@ -246,11 +257,23 @@ Démarrer le serveur de développement local :
 npm run dev
 ```
 
-Créer une version de production :
+Créer la version destinée à GitHub Pages :
 
 ```bash
-npm run build
+ELEVENTY_PATH_PREFIX=/daid-anci/ npm run build
 ```
+
+Créer la version statique de production destinée à RMT/Azure :
+
+```bash
+ELEVENTY_PATH_PREFIX=/daid/ npm run build
+ELEVENTY_PATH_PREFIX=/daid/ npm run verify:prefix
+```
+
+Les deux versions produisent un site statique dans `dist/`. La version `/daid/`
+est téléversée comme artéfact GitHub Actions `daid-site` afin d’être intégrée au
+conteneur RMT. Ce dépôt ne déploie pas le site dans Azure et ne contient aucune
+information d’identification Azure.
 
 ---
 
