@@ -59,16 +59,25 @@ Create the GitHub Pages build:
 ELEVENTY_PATH_PREFIX=/daid-anci/ npm run build
 ```
 
-Create the production static build for RMT/Azure:
+Verify the generated site stays under the GitHub Pages path prefix:
+
+```bash
+ELEVENTY_PATH_PREFIX=/daid-anci/ npm run verify:prefix
+```
+
+The build writes a static site to `dist/` and GitHub Pages publishes that output.
+
+Create the hosting-neutral static deployment artifact:
 
 ```bash
 ELEVENTY_PATH_PREFIX=/daid/ npm run build
 ELEVENTY_PATH_PREFIX=/daid/ npm run verify:prefix
 ```
 
-Both builds write a static site to `dist/`. The `/daid/` build is uploaded as
-the `daid-site` GitHub Actions artifact for packaging into the RMT container;
-this repository does not deploy to Azure or contain Azure credentials.
+The artifact workflow uploads this output as `daid-site` for future deployment
+integration. This repository does not currently deploy it, target RMT, or
+configure Azure credentials. A future host that uses a different public path
+must build again with the corresponding `ELEVENTY_PATH_PREFIX`.
 
 ---
 
@@ -263,17 +272,26 @@ Créer la version destinée à GitHub Pages :
 ELEVENTY_PATH_PREFIX=/daid-anci/ npm run build
 ```
 
-Créer la version statique de production destinée à RMT/Azure :
+Vérifier que le site généré demeure sous le préfixe de chemin GitHub Pages :
+
+```bash
+ELEVENTY_PATH_PREFIX=/daid-anci/ npm run verify:prefix
+```
+
+La compilation produit un site statique dans `dist/`, que GitHub Pages publie.
+
+Créer l'artéfact statique neutre pour le déploiement :
 
 ```bash
 ELEVENTY_PATH_PREFIX=/daid/ npm run build
 ELEVENTY_PATH_PREFIX=/daid/ npm run verify:prefix
 ```
 
-Les deux versions produisent un site statique dans `dist/`. La version `/daid/`
-est téléversée comme artéfact GitHub Actions `daid-site` afin d’être intégrée au
-conteneur RMT. Ce dépôt ne déploie pas le site dans Azure et ne contient aucune
-information d’identification Azure.
+Le flux de travail d'artéfact téléverse cette sortie sous le nom `daid-site`
+pour une intégration de déploiement ultérieure. Ce dépôt ne le déploie pas
+actuellement, ne vise pas RMT et ne configure aucune information d'identification
+Azure. Un futur hôte qui utilise un autre chemin public devra effectuer une
+nouvelle compilation avec le `ELEVENTY_PATH_PREFIX` correspondant.
 
 ---
 
